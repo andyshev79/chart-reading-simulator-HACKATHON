@@ -99,9 +99,6 @@ const T = {
     ranks:{ k1:"Yangi", k2:"Grafik o'quvchi", k3:"Tahlilchi", k4:"Kalibrlash ustasi" } },
 };
 const L = (o, lang) => (o && typeof o === "object" ? (o[lang] || o.ru || o.en) : o);
-const SESS = [ { k:"test", len:1 }, { k:"quick", len:5 }, { k:"medium", len:10 }, { k:"all", len:30 } ];
-const RELI = { low:"★★★", trend:"★★", high:"★" };
-const MOVES = { low:"$", trend:"$$", high:"$$$" };
 const ROWS = ["F","I","C"];
 const CARDW = 158, TARGET_AT = 13;   // ширина карточки и позиция выпавшей в ленте
 const rnd = (a) => a[Math.floor(Math.random()*a.length)];
@@ -243,9 +240,9 @@ function PatternChart({ icon, color }) {
 
 export default function ChartReadingSimulator() {
   const [lang, setLang] = useState("ru");
-  const [phase, setPhase] = useState("idle"); // idle | spinning | decide
-  const [group, setGroup] = useState("trend");
-  const [sessionLen, setSessionLen] = useState(5);
+  const [phase, setPhase] = useState("spinning"); // spinning | decide | result | final
+  const group = "trend";       // ЛАЙТ: экран выбора группы убран, группа зафиксирована
+  const sessionLen = 5;        // ЛАЙТ: экран выбора длины сессии убран, длина зафиксирована
   const [active, setActive] = useState(null);
   const [strips, setStrips] = useState(null);
   const [winW, setWinW] = useState(0);
@@ -271,6 +268,11 @@ export default function ChartReadingSimulator() {
       setWinW(winRef.current.offsetWidth);
     }
   }, [phase, nonce]);
+
+  useLayoutEffect(() => {
+    startSession(); // ЛАЙТ: сразу открываем барабаны, без экрана выбора
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function deal() {
     const picked = { F:rnd(byRow.F), I:rnd(byRow.I), C:rnd(byRow.C) };
@@ -334,35 +336,6 @@ export default function ChartReadingSimulator() {
           ))}
         </span>
       </div>
-
-      {phase === "idle" && (
-        <section className="idle">
-          <span className="badge">{t.based}</span>
-          <h1 className="h1">{t.tagline}</h1>
-          <div className="eyebrow">{t.chooseGroup}</div>
-          <div className="groups">
-            {Object.entries(G).map(([id, g]) => (
-              <button key={id} className={"gcard" + (group===id?" on":"")}
-                style={group===id?{borderColor:g.hue,background:g.hue+"14"}:{}}
-                onClick={()=>setGroup(id)}>
-                <div className="gtop"><span className="gname">{L(g.name, lang)}</span>
-                  <span className="grad" style={group===id?{borderColor:g.hue,background:`radial-gradient(circle,${g.hue} 0 38%,transparent 42%)`}:{}} /></div>
-                <div className="gex">{t.ex}: {L(g.ex, lang)}</div>
-                <div className="gmeta"><span style={{color:g.hue}}>{t.reliability}: {RELI[id]}</span><span className="gmu">{t.moves}: {t.moveWords[id]}</span></div>
-              </button>
-            ))}
-          </div>
-          <div className="eyebrow">{t.sessLen}</div>
-          <div className="sess">
-            {SESS.map((s) => (
-              <button key={s.k} className={"schip" + (sessionLen===s.len?" on":"")} onClick={()=>setSessionLen(s.len)}>
-                <span className="sname">{t[s.k]}</span><span className="slen">{s.len}</span>
-              </button>
-            ))}
-          </div>
-          <button className="cta" onClick={startSession}>{t.start}</button>
-        </section>
-      )}
 
       {(phase === "spinning" || phase === "decide" || phase === "result") && active && (
         <section className="board">
@@ -486,7 +459,7 @@ export default function ChartReadingSimulator() {
               </div>
             )}
 
-            <button className="cta" onClick={() => setPhase("idle")}>{t.newSession}</button>
+            <button className="cta" onClick={startSession}>{t.newSession}</button>
           </section>
         );
       })()}
@@ -502,24 +475,7 @@ const CSS = `
 .langs{display:inline-flex;gap:2px;background:${C.sf};border:1px solid ${C.ln};border-radius:9px;padding:2px;}
 .lang{font-size:10px;font-weight:600;color:${C.mu};background:none;border:none;border-radius:7px;padding:4px 7px;cursor:pointer;font-family:inherit;}
 .lang.on{color:${C.bg};background:${C.ac};}
-.idle{padding:22px 18px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;}
-.badge{display:inline-block;border:1px solid ${C.ac}59;background:${C.ac}14;color:#FF7A52;border-radius:20px;padding:6px 13px;font-size:11px;font-weight:700;margin-bottom:16px;}
-.h1{font-size:20px;line-height:1.3;font-weight:800;margin:0 0 22px;max-width:340px;}
 .eyebrow{align-self:flex-start;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:${C.mu};font-weight:700;margin-bottom:10px;}
-.groups{width:100%;display:flex;flex-direction:column;gap:9px;margin-bottom:20px;}
-.gcard{background:${C.sf};border:1px solid ${C.ln};border-radius:13px;padding:13px;cursor:pointer;font-family:inherit;text-align:left;}
-.gtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
-.gname{font-size:14.5px;font-weight:800;color:${C.tx};}
-.grad{width:18px;height:18px;border-radius:50%;border:2px solid ${C.ln};flex:0 0 18px;}
-.gex{font-size:11px;color:${C.mu};line-height:1.35;margin-bottom:8px;}
-.gmeta{display:flex;justify-content:space-between;font-size:11px;font-weight:700;}
-.gmu{color:${C.mu};}
-.sess{width:100%;display:flex;gap:7px;margin-bottom:22px;}
-.schip{flex:1;background:${C.sf};border:1px solid ${C.ln};border-radius:10px;padding:9px 4px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:2px;align-items:center;}
-.schip.on{border-color:${C.ac};background:${C.ac}1A;}
-.sname{font-size:12px;font-weight:700;color:${C.tx};}
-.slen{font-size:11px;color:${C.mu};}
-.schip.on .slen{color:${C.ac};}
 .cta{width:100%;background:${C.ac};color:${C.bg};border:none;border-radius:12px;padding:15px;font-size:14.5px;font-weight:800;font-family:inherit;cursor:pointer;}
 .cta:disabled{cursor:default;}
 .cta.ghost{background:none;border:1px solid ${C.ln};color:${C.mu};margin-top:10px;}
