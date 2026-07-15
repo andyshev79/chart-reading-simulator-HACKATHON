@@ -1,0 +1,166 @@
+{
+  "groups": {
+    "low": {
+      "name": {
+        "en": "Low volatility",
+        "ru": "Низковолатильные",
+        "ua": "Низьковолатильні",
+        "uz": "Past volatillik"
+      },
+      "ex": {
+        "en": "FX majors, defensive stocks, bonds",
+        "ru": "Мажоры FX, защитные акции, облигации",
+        "ua": "Мажори FX, захисні акції, облігації",
+        "uz": "FX majorlar, himoya aksiyalari, obligatsiyalar"
+      },
+      "mod": 7,
+      "vol": 0.5,
+      "hue": "#4C7DF0"
+    },
+    "trend": {
+      "name": {
+        "en": "Trending",
+        "ru": "Трендовые",
+        "ua": "Трендові",
+        "uz": "Trendli"
+      },
+      "ex": {
+        "en": "Stocks, indices, metals, commodities",
+        "ru": "Акции, индексы, металлы, комоды",
+        "ua": "Акції, індекси, метали, комоди",
+        "uz": "Aksiyalar, indekslar, metallar"
+      },
+      "mod": 0,
+      "vol": 1.0,
+      "hue": "#22C55E"
+    },
+    "high": {
+      "name": {
+        "en": "High volatility",
+        "ru": "Высоковолатильные",
+        "ua": "Високоволатильні",
+        "uz": "Yuqori volatillik"
+      },
+      "ex": {
+        "en": "Crypto, options",
+        "ru": "Крипта, опционы",
+        "ua": "Крипта, опціони",
+        "uz": "Kripto, optsionlar"
+      },
+      "mod": -10,
+      "vol": 1.8,
+      "hue": "#B57BFF"
+    }
+  },
+  "rows": {
+    "F": {
+      "name": {
+        "en": "Chart patterns",
+        "ru": "Графические фигуры",
+        "ua": "Графічні фігури",
+        "uz": "Grafik shakllar"
+      },
+      "hue": "#FF5A2C"
+    },
+    "I": {
+      "name": {
+        "en": "Indicators & volume",
+        "ru": "Индикаторы и объёмы",
+        "ua": "Індикатори та об'єми",
+        "uz": "Indikatorlar va hajm"
+      },
+      "hue": "#4C7DF0"
+    },
+    "C": {
+      "name": {
+        "en": "Candlestick patterns",
+        "ru": "Свечные комбинации",
+        "ua": "Свічкові комбінації",
+        "uz": "Sham kombinatsiyalari"
+      },
+      "hue": "#B57BFF"
+    }
+  },
+  "signals": [
+    {
+      "row": "F",
+      "id": "dbot",
+      "dir": "up",
+      "base": 90,
+      "icon": "doublebottom",
+      "t": {
+        "en": "Buy signal",
+        "ru": "Сигнал к покупке",
+        "ua": "Сигнал до купівлі",
+        "uz": "Sotib olish signali"
+      },
+      "d": {
+        "en": "The chart touched the support level twice and bounced. In 90% of cases growth follows. Buy is recommended (UP button).",
+        "ru": "График дважды коснулся нижней границы (уровня поддержки) и отскочил. В 90% случаев после этого начинается рост. Рекомендуется покупать (кнопка ВВЕРХ).",
+        "ua": "Графік двічі торкнувся нижньої межі (рівня підтримки) і відскочив. У 90% випадків після цього починається зростання. Рекомендується купувати (кнопка ВГОРУ).",
+        "uz": "Grafik ikki marta qo'llab-quvvatlash darajasiga tegdi va sakrab chiqdi. 90% holatlarda shundan keyin o'sish boshlanadi. Sotib olish tavsiya etiladi (YUQORIGA tugmasi)."
+      },
+      "nt": {
+        "en": "Buy signal",
+        "ru": "Сигнал к покупке",
+        "ua": "Сигнал до купівлі",
+        "uz": "Sotib olish signali"
+      }
+    },
+    {
+      "row": "I",
+      "id": "macrossup",
+      "dir": "up",
+      "base": 90,
+      "icon": "macrossup",
+      "t": {
+        "en": "Buy signal",
+        "ru": "Сигнал к покупке",
+        "ua": "Сигнал до купівлі",
+        "uz": "Sotib olish signali"
+      },
+      "d": {
+        "en": "The chart touched the support level twice and bounced. In 90% of cases growth follows. Buy is recommended (UP button).",
+        "ru": "График дважды коснулся нижней границы (уровня поддержки) и отскочил. В 90% случаев после этого начинается рост. Рекомендуется покупать (кнопка ВВЕРХ).",
+        "ua": "Графік двічі торкнувся нижньої межі (рівня підтримки) і відскочив. У 90% випадків після цього починається зростання. Рекомендується купувати (кнопка ВГОРУ).",
+        "uz": "Grafik ikki marta qo'llab-quvvatlash darajasiga tegdi va sakrab chiqdi. 90% holatlarda shundan keyin o'sish boshlanadi. Sotib olish tavsiya etiladi (YUQORIGA tugmasi)."
+      },
+      "nt": {
+        "en": "Buy signal",
+        "ru": "Сигнал к покупке",
+        "ua": "Сигнал до купівлі",
+        "uz": "Sotib olish signali"
+      }
+    },
+    {
+      "row": "C",
+      "id": "hammer",
+      "dir": "up",
+      "base": 90,
+      "icon": "hammer",
+      "t": {
+        "en": "Buy signal",
+        "ru": "Сигнал к покупке",
+        "ua": "Сигнал до купівлі",
+        "uz": "Sotib olish signali"
+      },
+      "d": {
+        "en": "The chart touched the support level twice and bounced. In 90% of cases growth follows. Buy is recommended (UP button).",
+        "ru": "График дважды коснулся нижней границы (уровня поддержки) и отскочил. В 90% случаев после этого начинается рост. Рекомендуется покупать (кнопка ВВЕРХ).",
+        "ua": "Графік двічі торкнувся нижньої межі (рівня підтримки) і відскочив. У 90% випадків після цього починається зростання. Рекомендується купувати (кнопка ВГОРУ).",
+        "uz": "Grafik ikki marta qo'llab-quvvatlash darajasiga tegdi va sakrab chiqdi. 90% holatlarda shundan keyin o'sish boshlanadi. Sotib olish tavsiya etiladi (YUQORIGA tugmasi)."
+      },
+      "nt": {
+        "en": "Buy signal",
+        "ru": "Сигнал к покупке",
+        "ua": "Сигнал до купівлі",
+        "uz": "Sotib olish signali"
+      }
+    }
+  ],
+  "groupMod": {
+    "low": 7,
+    "trend": 0,
+    "high": -10
+  }
+}
