@@ -442,7 +442,7 @@ export default function ChartReadingSimulator() {
 
               <div className="lite-success">
                 <div className="lite-success-t">✅ Отличное решение!</div>
-                <div className="lite-success-e">Ваш прогноз оказался верным. Вы заработали свои первые виртуальные деньги! Вы отлично чувствуете рынок.</div>
+                <div className="lite-success-e"> На графиках Libertex такие возможности подсвечиваются автоматически с помощью функции "Сигналы на графике" - трейдеры используют ее, чтобы не искать сигналы вручную </div>
               </div>
 
               <button className="cta buy-cta" onClick={claimProfit}>Забрать профит и продолжить</button>
